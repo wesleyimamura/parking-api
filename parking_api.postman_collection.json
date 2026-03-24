@@ -11,7 +11,18 @@
 			"name": "simulator",
 			"request": {
 				"method": "GET",
-				"header": []
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/garage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"garage"
+					]
+				}
 			},
 			"response": []
 		},
@@ -21,14 +32,17 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3003/garage",
+					"raw": "http://0.0.0.0:3003/loadData",
 					"protocol": "http",
 					"host": [
-						"localhost"
+						"0",
+						"0",
+						"0",
+						"0"
 					],
 					"port": "3003",
 					"path": [
-						"garage"
+						"loadData"
 					]
 				}
 			},
@@ -40,14 +54,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:3003/deleteAll",
+					"raw": "http://localhost:3003/deleteData",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "3003",
 					"path": [
-						"deleteAll"
+						"deleteData"
 					]
 				}
 			},
@@ -60,7 +74,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"license_plate\": \"ZUL0001\",\n  \"entry_time\": \"2025-01-01T12:00:00.000Z\",\n  \"event_type\": \"ENTRY\"\n}\n",
+					"raw": "{\n  \"license_plate\": \"ZUL0005\",\n  \"entry_time\": \"2025-01-01T12:00:00.000Z\",\n  \"event_type\": \"ENTRY\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -88,7 +102,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"license_plate\": \"ZUL0001\",\n  \"lat\": -23.561684,\n  \"lng\": -46.655981,\n  \"event_type\": \"PARKED\"\n}",
+					"raw": "{\n  \"license_plate\": \"ZUL0005\",\n  \"lat\": -23.561684,\n  \"lng\": -46.655981,\n  \"event_type\": \"PARKED\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -96,12 +110,12 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/webhook",
+					"raw": "http://localhost:3003/webhook",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "8080",
+					"port": "3003",
 					"path": [
 						"webhook"
 					]
@@ -116,7 +130,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"license_plate\": \"ZUL0001\",\n  \"exit_time\": \"2025-01-01T12:00:00.000Z\",\n  \"event_type\": \"EXIT\"\n}",
+					"raw": "{\n  \"license_plate\": \"ZUL0005\",\n  \"exit_time\": \"2025-01-01T13:30:00.000Z\",\n  \"event_type\": \"EXIT\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -139,12 +153,15 @@
 		},
 		{
 			"name": "revenue",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
 			"request": {
-				"method": "POST",
+				"method": "GET",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"license_plate\": \"ZUL0001\",\n  \"exit_time\": \"2025-01-01T12:00:00.000Z\",\n  \"event_type\": \"EXIT\"\n}",
+					"raw": "{\n  \"date\": \"2025-01-01\",\n  \"sector\": \"A\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -152,14 +169,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:3003/webhook",
+					"raw": "http://localhost:3003/revenue",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "3003",
 					"path": [
-						"webhook"
+						"revenue"
 					]
 				}
 			},
