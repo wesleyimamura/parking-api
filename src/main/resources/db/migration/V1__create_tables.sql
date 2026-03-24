@@ -1,0 +1,23 @@
+CREATE TABLE garage (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sector VARCHAR(10) NOT NULL UNIQUE,
+    base_price DECIMAL(10,2) NOT NULL,
+    max_capacity INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE spot (
+   id INT PRIMARY KEY,
+   sector VARCHAR(10) NOT NULL,
+   lat DECIMAL(10,6) NOT NULL,
+   lng DECIMAL(10,6) NOT NULL,
+   occupied BOOLEAN NOT NULL DEFAULT FALSE,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+   CONSTRAINT fk_spots_garage
+       FOREIGN KEY (sector)
+           REFERENCES garage(sector)
+           ON DELETE CASCADE
+);
+
+
